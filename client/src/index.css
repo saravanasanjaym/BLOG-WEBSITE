@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Editorial Prose & TipTap Rich Text Styles */
+.prose-inkwell {
+  @apply text-slate-800 leading-relaxed text-[1.0625rem];
+}
+
+.prose-inkwell h1 {
+  @apply font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-8 mb-4 leading-tight;
+}
+
+.prose-inkwell h2 {
+  @apply font-serif text-2xl sm:text-3xl font-bold text-slate-900 mt-7 mb-3 leading-snug;
+}
+
+.prose-inkwell h3 {
+  @apply font-serif text-xl sm:text-2xl font-semibold text-slate-900 mt-6 mb-2;
+}
+
+.prose-inkwell p {
+  @apply my-4 leading-7 text-slate-700;
+}
+
+.prose-inkwell ul {
+  @apply list-disc pl-6 my-4 space-y-1.5 text-slate-700;
+}
+
+.prose-inkwell ol {
+  @apply list-decimal pl-6 my-4 space-y-1.5 text-slate-700;
+}
+
+.prose-inkwell blockquote {
+  @apply border-l-4 border-indigo-500 bg-indigo-50/60 pl-5 pr-4 py-3 my-6 italic text-slate-700 rounded-r-xl;
+}
+
+.prose-inkwell a {
+  @apply text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-700 transition-colors;
+}
+
+.prose-inkwell img {
+  @apply rounded-2xl my-6 max-w-full h-auto shadow-sm border border-slate-200;
+}
+
+.prose-inkwell pre {
+  @apply bg-slate-900 text-slate-100 rounded-xl p-4 my-5 overflow-x-auto text-sm font-mono;
+}
+
+.prose-inkwell code {
+  @apply bg-slate-100 text-indigo-700 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.prose-inkwell pre code {
+  @apply bg-transparent text-inherit p-0;
+}
+
+.prose-inkwell hr {
+  @apply border-slate-200 my-8;
+}
+
+/* TipTap Placeholder */
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
